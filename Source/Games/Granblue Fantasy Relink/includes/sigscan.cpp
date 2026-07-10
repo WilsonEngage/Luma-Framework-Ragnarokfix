@@ -8,20 +8,20 @@ namespace
 constexpr const char* kSigInitDx11Anchor =
    "48 89 4D 20 48 39 0D ?? ?? ?? ?? 75 ?? 48 39 35 ?? ?? ?? ?? 75 ?? B0 01";
 constexpr const char* kSigDispatchViewport =
-   "55 56 48 81 EC 88 00 00 00 48 8D AC 24 80 00 00 00 48 83 E4 E0 48 89 CE C5 F8 57 C0 C5 FC 29 44 24 60 C5 FC 29 44 24 40";
-// Early-function anchor inside UIRenderOrchestrator; signature is stable across prologue/XMM save changes.
+   "56 48 81 EC 80 00 00 00 48 89 CE C5 F8 57 C0 C5 F8 29 44 24 50 C5 F8 29 44 24 40 C5 F8 29 44 24 70 C5 F8 29 44 24 60 C5 F8 29 44 24 20 48 C7 44 24 30 00 00 00 00";
+// Function-prologue anchor for UIRenderOrchestrator (2.0.2): the caller whose entry rcx flows into the dispatcher's render_ctx (calls it 3x).
 constexpr const char* kSigUIOrchestratorAnchor =
-   "C7 81 50 02 00 00 65 00 00 00 48 83 3D ?? ?? ?? ?? 00 0F 84 ?? ?? ?? ??";
+   "41 57 41 56 41 55 41 54 56 57 55 53 48 81 EC F8 06 00 00 C5 F8 29 B4 24 E0 06 00 00 4C 89 CE 48 89 D3 48 89 CF 41 80 79 44 03 75 0A 80 7E 2A 2B 0F 82";
 #ifdef PATCH_JITTER_TABLE_INIT
 constexpr const char* kSigTAAInit =
-   "56 57 48 83 EC 48 C5 F8 29 7C 24 30 C5 F8 29 74 24 20 48 89 CF 48 8D 0D ?? ?? ?? ?? BA 24 00 00 00 E8 ?? ?? ?? ?? 89 87 28 02 00 00";
+   "56 48 83 EC 40 C5 F8 29 7C 24 30 C5 F8 29 74 24 20 48 89 CE 48 8D 0D ?? ?? ?? ?? BA 24 00 00 00 E8 ?? ?? ?? ?? 89 86 28 02 00 00";
 #endif
 constexpr const char* kSigJitterCore =
    "48 8B 05 ?? ?? ?? ?? 89 C1 80 E1 ?? 88 4E 24 83 E0 ?? 8B 4C C6 28 8B 44 C6 2C 48 8B 15 ?? ?? ?? ?? F6 42 0B 01";
 constexpr const char* kSigOutputLoadCaller =
-   "48 63 0D ?? ?? ?? ?? 48 63 15 ?? ?? ?? ?? E8 ?? ?? ?? ?? 4C 8B 35 ?? ?? ?? ?? 48 8B 3D ?? ?? ?? ??";
+   "48 63 0D ?? ?? ?? ?? 48 63 15 ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B 1D ?? ?? ?? ?? 48 8B 35 ?? ?? ?? ??";
 constexpr const char* kSigCameraGlobalLoad =
-   "48 8B 05 ?? ?? ?? ?? FF 50 10 40 84 F6 74 07 C6 05 ?? ?? ?? ?? 01";
+   "48 8B 05 ?? ?? ?? ?? FF 50 10 84 DB 74 07 C6 05 ?? ?? ?? ?? 01";
 
 void LogResolve(const char* name, const void* addr)
 {
