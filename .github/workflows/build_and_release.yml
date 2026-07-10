@@ -12,8 +12,9 @@ jobs:
     # runs-on: windows-2025-vs2026
     strategy:
       matrix:
-        config: [Development-Debug, Development-Release, Test-Release, Publishing-Release]
-        platform: [x64, Win32]
+        # Fork-only slimdown: we only need the Granblue Fantasy Relink publishing build.
+        config: [Publishing-Release]
+        platform: [x64]
     steps:
     - name: Checkout code
       uses: actions/checkout@v4
@@ -44,7 +45,6 @@ jobs:
     - name: Build ReShade.sln Release
       run: |
         msbuild "Source\External\reshade\ReShade.sln" /p:Configuration="Release" /p:Platform="64-bit"
-        msbuild "Source\External\reshade\ReShade.sln" /p:Configuration="Release" /p:Platform="32-bit"
       continue-on-error: true
       
     - name: Build Luma.sln ${{ matrix.config }}-${{ matrix.platform }}
@@ -251,7 +251,7 @@ jobs:
         name: Package-${{ matrix.config }}-${{ matrix.platform }}
         #path: ${{ steps.create_zip.outputs.zipfile }}
         path: |
-          Luma-*.zip
+          Luma-Granblue*.zip
 
   release:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main' # Don't run this on PRs but only on push, otherwise it will fail to upload release files
